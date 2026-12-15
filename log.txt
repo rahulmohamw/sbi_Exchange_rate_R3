@@ -177688,3 +177688,21 @@ Exception: Unable to retrieve a valid PDF
 2026-12-11 17:42:13,527 - __main__ - WARNING - Ambiguous date found: Date 11-12-2026. Using file creation date as tie-breaker.
 2026-12-12 16:33:47,486 - __main__ - WARNING - Ambiguous date found: Date 11-12-2026. Using file creation date as tie-breaker.
 2026-12-13 15:36:10,455 - __main__ - WARNING - Ambiguous date found: Date 11-12-2026. Using file creation date as tie-breaker.
+2026-12-15 21:15:56,861 - __main__ - INFO - Failed to download PDFs directly. Attempting with proxies...
+2026-12-15 21:15:57,229 - __main__ - ERROR - An error occurred: There are no working proxies at this time.
+Traceback (most recent call last):
+  File "/home/runner/work/sbi_Exchange_rate_R3/sbi_Exchange_rate_R3/main.py", line 354, in <module>
+    file_content = get_latest_pdf_from_sbi()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sbi_Exchange_rate_R3/sbi_Exchange_rate_R3/main.py", line 233, in get_latest_pdf_from_sbi
+    response = download_pdf(SBI_DAILY_RATES_URL, session, use_proxy=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sbi_Exchange_rate_R3/sbi_Exchange_rate_R3/main.py", line 208, in download_pdf
+    proxy = FreeProxy(timeout=1, rand=True, elite=True, https=True).get()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fp/fp.py", line 85, in get
+    return self.get(repeat=True)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fp/fp.py", line 86, in get
+    raise FreeProxyException(
+fp.errors.FreeProxyException: There are no working proxies at this time.
